@@ -1,0 +1,42 @@
+
+{
+    "information":"Load and train 2005",
+    "model_name_or_path": "qwen2.5-1.5B",
+    "peft_addr": "checkpoint-2000",
+
+    "lora_addr": "output/2000/checkpoint-18528",
+    "entity_embedding_path":"output/2000/checkpoint-18528/entity_embeddings.pt",
+    "classifier_path":"output/2000/checkpoint-18528/classifier.pt",
+
+    "output_dir": "output/eval2000",
+    
+    "train_file":"data/Immunotherapy/graph_w_text/2005.jsonl",
+    "validation_file":"data/Immunotherapy/graph_w_text/2005.jsonl",
+
+    "train_or_eval":"eval",
+    
+    "model_class": "custom",
+    "bidirectional": true,
+    "classifier_dropout": 0.1,
+    "torch_dtype": "bfloat16",
+    "num_train_epochs": 1,
+    "learning_rate": 5e-5,
+    "do_train": true,
+    "save_steps": 10000,
+    "logging_steps": 100,
+    "save_strategy": "epoch",
+    "do_eval": true,
+    "eval_steps": 10000,
+    "eval_strategy": "epoch",
+    "overwrite_output_dir": true,
+    "remove_unused_columns": false,
+    "per_device_train_batch_size":8,
+    "per_device_eval_batch_size":8,
+    "dataloader_drop_last":true,
+    "num_labels":2,
+    "gradient_accumulation_steps":1,
+    "warmup_ratio":0.1,
+    "attn_implementation":"flash_attention_2",
+    "max_neighbor":128,
+    "max_seq_length":128
+}
